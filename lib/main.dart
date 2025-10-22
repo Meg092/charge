@@ -1,7 +1,10 @@
 import 'package:battery/pages/battery_detail/battery_detail_binding.dart';
+import 'package:battery/pages/battery_detail/battery_detail_rule.dart';
 import 'package:battery/pages/battery_detail/battery_detail_view.dart';
 import 'package:battery/pages/battery_home/battery_home_binding.dart';
 import 'package:battery/pages/battery_home/battery_home_view.dart';
+import 'package:battery/pages/battery_kernel/battery_kernel_binding.dart';
+import 'package:battery/pages/battery_kernel/battery_kernel_view.dart';
 import 'package:battery/pages/battery_settings/battery_settings_binding.dart';
 import 'package:battery/pages/battery_settings/battery_settings_view.dart';
 import 'package:battery/pages/battery_tab/battery_tab_binding.dart';
@@ -48,7 +51,7 @@ class MyApp extends StatelessWidget {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
           getPages: Charge,
-          initialRoute: '/battery_tab',
+          initialRoute: '/',
           theme: ThemeData(
             useMaterial3: true,
             primaryColor: primaryColor,
@@ -93,6 +96,14 @@ class MyApp extends StatelessWidget {
 }
 List<GetPage<dynamic>> Charge = [
   GetPage(
+    name: '/',
+    page: () => const BatteryKernelView(),
+    binding: BatteryKernelBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
     name: '/battery_tab',
     page: () => const BatteryTabPage(),
     binding: BatteryTabBinding(),
@@ -112,6 +123,13 @@ List<GetPage<dynamic>> Charge = [
     name: '/battery_detail',
     page: () => const BatteryDetailPage(),
     binding: BatteryDetailBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
+    name: '/battery_detail_rule',
+    page: () => BatteryDetailRule(),
     transition: Transition.cupertino,
     popGesture: true,
     preventDuplicates: false,

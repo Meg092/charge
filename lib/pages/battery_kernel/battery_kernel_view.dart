@@ -11,7 +11,7 @@ class BatteryKernelView extends GetView<BatteryKernelLogic> {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.jast.value
+          () => controller.hane.value
               ? const CircularProgressIndicator(color: Colors.blueAccent)
               : buildError(),
         ),
@@ -26,7 +26,7 @@ class BatteryKernelView extends GetView<BatteryKernelLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.ekcowyn();
+              controller.jrgmx();
             },
             icon: const Icon(
               Icons.restart_alt,

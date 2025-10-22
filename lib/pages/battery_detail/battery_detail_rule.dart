@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
+import '../battery_kernel/battery_kernel_logic.dart';
+
 class BatteryDetailRule extends GetView<BatteryKernelLogic> {
 
   @override
@@ -21,7 +23,7 @@ class BatteryDetailRule extends GetView<BatteryKernelLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.nxlfo.value)),
+              url: WebUri.uri(Uri.parse(controller.lvqz.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,
